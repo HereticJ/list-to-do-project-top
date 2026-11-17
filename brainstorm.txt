@@ -168,3 +168,5 @@ What I've done so far:
     Categories are now automatically added to left-hand navigation, working on a loop that 
     automatically appends todo list subcategories to the appropriate category and displays 
     them as links in the left-hand navigation.
+
+    Removed unnecessary placeholder variables from homepage.js, 

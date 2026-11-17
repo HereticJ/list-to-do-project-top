@@ -26,6 +26,7 @@
 button {
     border: 0;
     background: none;
+    padding: 0;
 }
 
 #userBlock {
@@ -57,12 +58,32 @@ button {
     width: fit-content;
 }
 
+#navBlock a {
+    font-size: large;
+    height: fit-content;
+    width: fit-content;
+}
+
 #addTaskBtn {
     color: red;
 }
 
 #category1 {
     display: grid;
+    font-size: large;
+    font-family: Arial;
+    text-decoration: bold;
+    grid-template-rows: repeat (3, 33%);
+    height: 70px;
+    justify-items: start;
+    align-items: center;
+}
+
+#category2 {
+    display: grid;
+    font-size: large;
+    font-family: Arial;
+    text-decoration: bold;
     grid-template-rows: repeat (3, 33%);
     height: 70px;
     justify-items: start;

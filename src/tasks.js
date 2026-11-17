@@ -1,3 +1,5 @@
+import { myProjectsCategory, teamCategory } from "./category.js";
+
 // Creates task button.
 export const addTaskBtn = document.createElement("button");
 addTaskBtn.id = "addTaskBtn";
@@ -23,6 +25,8 @@ class toDo {
     }
 };
 
+export const defaultMyProjects = [];
+
 // Default My Project todo items.
 const dProjectTask1 = new toDo("Do 30 mins of yoga", "7:30 AM", "high", 
     "", false, "My Projects", "Fitness");
@@ -31,39 +35,14 @@ const dProjectTask2 = new toDo("Dentist appointment", "10:00 AM", "high",
 const dProjectTask3 = new toDo("Buy bread", "", "low", false, "", false,
      "My Projects", "Groceries");
 
-// My Project Tasks.
-export const projectTasks = [];
-projectTasks.id = "projectTasks";
+defaultMyProjects.push(dProjectTask1);
+defaultMyProjects.push(dProjectTask2);
+defaultMyProjects.push(dProjectTask3);
 
-// Add default My Project todo items to the My Project array.
-projectTasks.push(dProjectTask1);
-projectTasks.push(dProjectTask2);
-projectTasks.push(dProjectTask3);
-
-// Team tasks.
-export const teamTasks = [];
+export const defaultTeam = [];
 
 // Default Team todo items.
 const dTeamTask = new toDo("Plan user resarch sessions", "2:00 PM", "high", 
     "", false, "Team", "Website Update");
 
-teamTasks.push(dTeamTask);
-
-
-
-/*
-function taskDisplay(array) {
-    for (i = 0; i < array.length; i++) {
-
-        const card = document.createElement("div")
-        const addId = document.createAttribute("data-id")
-        card.setAttributeNode(addId)
-
-    }
-}
-
-
-
-
-
-*/
+defaultTeam.push(dTeamTask);

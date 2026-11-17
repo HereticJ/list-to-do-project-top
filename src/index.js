@@ -1,55 +1,54 @@
 import "./styles.css";
-import { form, left, navBlock, userBlock, teamBlock, right,
+import { form, left, navBlock, userBlock, right,
     headlineToday, projectsRightHeader, projectEntriesList, projectListItem, 
     teamRightHeader, teamEntriesList, teamListItem
  } from "./homepage.js";
-import { addTaskBtn, projectTasks, 
-    teamTasks } from "./tasks.js";
-    console.log(projectTasks[0]);
-import { myProjectsCategory, teamCategory, categoryArray }
- from "./category.js";
+import { addTaskBtn, defaultMyProjects } from "./tasks.js";
+import { myProjectsCategory, teamCategory, categoryArray } from 
+"./category.js";
 
 // LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT 
 
 // Default User name declaration.
 export const defaultUser = document.createElement("h3");
-    defaultUser.textContent = "Default";
+    defaultUser.textContent = "DefaultUser";
 
 // Initializes left hand structure for first visit.
 left.appendChild(userBlock);
     userBlock.appendChild(defaultUser);
 
-// Array with left-hand navigation buttons.
-export const leftBtns = [];
-leftBtns.id = "leftBtns";
+// Array with left-hand navigation links.
+export const leftNavLinks = [];
+leftNavLinks.id = "leftNavLinks";
 
 // Left-hand Navigation buttons.
-const todayBtn = document.createElement("button");
-    todayBtn.textContent = "Today";
-const upcomingBtn = document.createElement("button");
-    upcomingBtn.textContent = "Upcoming";
+const todayLink = document.createElement("a");
+    todayLink.textContent = "Today";
+const upcomingLink = document.createElement("a");
+    upcomingLink.textContent = "Upcoming";
 
 // Adds left-hand navigation buttons to leftBtns array.
-leftBtns.push(addTaskBtn, todayBtn, upcomingBtn);
+leftNavLinks.push(addTaskBtn, todayLink, upcomingLink);
 
+// Appends navBlock to left-hand side and appends leftBtns array items.
 left.appendChild(navBlock);
-    // Appends navBlock to left-hand side and appends leftBtns array items.
-    navBlock.appendChild(leftBtns[0]);
-    navBlock.appendChild(leftBtns[1]);
-    navBlock.appendChild(leftBtns[2]);
+    navBlock.appendChild(leftNavLinks[0]);
+    navBlock.appendChild(leftNavLinks[1]);
+    navBlock.appendChild(leftNavLinks[2]);
 
 function addNavCategories(array) {
     for (let i = 0; i < array.length; i++) {
 
-        const categoryBlock = document.createElement("div")
-        categoryBlock.id = "category" + `${array[i].position}`
-        categoryBlock.textContent = `${array[i].categoryTitle}`
-        left.appendChild(categoryBlock)
-
+        const categoryNav = document.createElement("div")
+        categoryNav.id = `${array[i].categoryTitle}`
+        categoryNav.textContent = `${array[i].categoryTitle}`
+        left.appendChild(categoryNav);
     }
 };
 
 addNavCategories(categoryArray);
+
+export const subCategories = [];
 
 // Default My Projects tasks.
 function addNavSubCategories(array) {
@@ -59,41 +58,26 @@ function addNavSubCategories(array) {
         subCategoryListItem.id = `${array[i].subCategoryListItem}`
         subCategoryListItem.href = `#${array[i].subCategory}}`
         subCategoryListItem.textContent = `${array[i].subCategory}`
-
+        subCategories.push(subCategoryListItem)
     }
 };
 
-addNavSubCategories(projectTasks);
-addNavSubCategories(teamTasks);
+addNavSubCategories(myProjectsCategory);
+addNavSubCategories(teamCategory);
 
 function appendNavLinks(array) {
+    for (let i = 0; i < array.length; i++) {
 
-    if (array[i].category == `#${category1}`) {
-        category1.appendChild(subCategoryListItem)
-    } else if (array[i].category == `#${category2}`) {
-        category2.appendChild(subCategoryListItem)
+        if (array[i].category == `#${category1}`) {
+            category1.appendChild(array[i])
+        } else if (array[i].category == `#${category2}`) {
+            category2.appendChild(array[i])
+        }
     }
 };
 
-// Default Team todos.
-export const toDoTeam = [];
-
-// Default Team tasks.
-const teamBtn1 = document.createElement("button");
-    teamBtn1.textContent = "New Brand";
-
-const teamBtn2 = document.createElement("button");
-    teamBtn2.textContent = "Website Update";
-
-const teamBtn3 = document.createElement("button");
-    teamBtn3.textContent = "Product Roadmap";
-
-toDoTeam.push(teamBtn1, teamBtn2, teamBtn3);
-
-// Appends teamBlock with toDoTeam array items.
-teamBlock.appendChild(toDoTeam[0]);
-teamBlock.appendChild(toDoTeam[1]);
-teamBlock.appendChild(toDoTeam[2]);
+appendNavLinks(myProjectsCategory);
+appendNavLinks(teamCategory);
 
 // RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT
 

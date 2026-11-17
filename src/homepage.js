@@ -1,6 +1,6 @@
 import "./styles.css";
-import { leftBtns, defaultUser } from "./index.js";
-import { addTaskBtn, projectTasks, teamTasks } from "./tasks.js";
+import { leftNavLinks, defaultUser } from "./index.js";
+import { addTaskBtn } from "./tasks.js";
 import { categoryArray, myProjectsCategory, teamCategory } from "./category.js";
 
 export const form = document.querySelector("#addTask");
@@ -20,33 +20,6 @@ export const userBlock = document.createElement("div");
 // Left-hand navigation elements.
 export const navBlock = document.createElement("div");
     navBlock.id = "navBlock";
-
-/*
-function categoryAutomator(array) {
-
-    for (i = 0; i < array.length; i++) {
-
-        const categoryName = document.createElement("h4")
-        categoryName.textContent = `${array[i].categoryTitle}`
-        navBlock.appendChild(categoryName)
-    }
-};
-
-categoryAutomator(categoryArray);
-*/
-
-// Left-hand My Projects block.
-export const category1Block = document.createElement("div");
-
-// Left-hand My Projects Header.
-export const projectsLeftHeaderBtn = document.createElement("button");
-    projectsLeftHeaderBtn.textContent = "My Projects";
-
-export const teamBlock = document.createElement("div");
-    teamBlock.id = "teamBlock";
-
-export const teamLeftheaderBtn = document.createElement("button")
-    teamLeftheaderBtn.textContent = "Team";
 
 main.appendChild(left);
 main.appendChild(right);
