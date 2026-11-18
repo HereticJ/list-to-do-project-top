@@ -169,4 +169,10 @@ What I've done so far:
     automatically appends todo list subcategories to the appropriate category and displays 
     them as links in the left-hand navigation.
 
-    Removed unnecessary placeholder variables from homepage.js, 
+    Removed unnecessary placeholder variables from homepage.js, turned left-hand nav buttons 
+    into links (except for the add task button), working on adding subcategory navigation function 
+    that adds subcategory links automatically within the existing category navigation function.
+
+    Simplified categories and subcategories into the same constructor, working on a loop within 
+    the addNavCategories function in index.js to automatically add subcategory links to left-hand 
+    navigation appended to each given category.

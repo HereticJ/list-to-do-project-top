@@ -1,4 +1,4 @@
-import { myProjectsCategory, teamCategory } from "./category.js";
+import { myProjectsCat, teamCat } from "./category.js";
 
 // Creates task button.
 export const addTaskBtn = document.createElement("button");
@@ -25,7 +25,7 @@ class toDo {
     }
 };
 
-export const defaultMyProjects = [];
+export const defaultMyProjectsTasks = [];
 
 // Default My Project todo items.
 const dProjectTask1 = new toDo("Do 30 mins of yoga", "7:30 AM", "high", 
@@ -35,14 +35,14 @@ const dProjectTask2 = new toDo("Dentist appointment", "10:00 AM", "high",
 const dProjectTask3 = new toDo("Buy bread", "", "low", false, "", false,
      "My Projects", "Groceries");
 
-defaultMyProjects.push(dProjectTask1);
-defaultMyProjects.push(dProjectTask2);
-defaultMyProjects.push(dProjectTask3);
+defaultMyProjectsTasks.push(dProjectTask1);
+defaultMyProjectsTasks.push(dProjectTask2);
+defaultMyProjectsTasks.push(dProjectTask3);
 
-export const defaultTeam = [];
+export const defaultTeamTasks = [];
 
 // Default Team todo items.
 const dTeamTask = new toDo("Plan user resarch sessions", "2:00 PM", "high", 
     "", false, "Team", "Website Update");
 
-defaultTeam.push(dTeamTask);
+defaultTeamTasks.push(dTeamTask);

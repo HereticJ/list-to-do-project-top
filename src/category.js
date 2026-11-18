@@ -1,46 +1,25 @@
-import { addTaskBtn } from "./tasks.js";
+import { addTaskBtn, defaultMyProjectsTasks, defaultTeamTasks } from "./tasks.js";
 
 export const categoryArray = [];
 
 // Creates new task categories for todo lists.
 class taskCategory {
-    constructor(categoryTitle, position) {
-        this.categoryTitle = categoryTitle,
-        this.position = position
+    constructor(category, position, subCategories) {
+        this.categoryTitle = category,
+        this.position = position,
+        this.subCategories = subCategories
     }
 };
 
 // Default My Project task category.
-export const myProjectsCategory = new taskCategory("My Projects", "1");
-export const teamCategory = new taskCategory("Team", "2");
+export const myProjectsCat = new taskCategory("My Projects", "1", []);
+export const teamCat = new taskCategory("Team", "2", []) ;
 
-categoryArray.push(myProjectsCategory);
-categoryArray.push(teamCategory);
-
-export const subCategoryProjectsArray = [];
-export const subCategoryTeamArray = [];
-
-class taskSubCategory {
-    constructor(category, subCategoryTitle, position) {
-        this.category = category,
-        this.subCategoryTitle = subCategoryTitle,
-        this.position = position
+function pushSubCats(array) {
+    for (i = 0; i < array.length; i++) {
+        array[i].subCategory
     }
-};
+}
 
-const myProjectFitnessSubCategory = new taskSubCategory(
-    "My Projects", "Fitness", "1");
-const myProjectAppointmentsSubCategory = new taskSubCategory(
-    "My Projects", "Appointments", "2");
-const myProjectGroceriesSubCategory = new taskSubCategory(
-    "My Projects", "Groceries", "3");
-
-subCategoryProjectsArray.push(myProjectFitnessSubCategory, 
-    myProjectAppointmentsSubCategory, myProjectGroceriesSubCategory);
-
-const teamBrandSubCategory = new taskSubCategory("Team", "New Brand", "1");
-const teamWebSiteUpdateSubCategory = new taskSubCategory("Team", "Website Update", "2");
-const teamProductRoadmapSubCategory = new taskSubCategory("Team", "Product Roadmap", "3");
-
-subCategoryTeamArray.push(teamBrandSubCategory, teamWebSiteUpdateSubCategory, 
-    teamProductRoadmapSubCategory);
+categoryArray.push(myProjectsCat);
+categoryArray.push(teamCat);

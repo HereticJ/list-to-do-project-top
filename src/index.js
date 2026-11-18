@@ -3,8 +3,8 @@ import { form, left, navBlock, userBlock, right,
     headlineToday, projectsRightHeader, projectEntriesList, projectListItem, 
     teamRightHeader, teamEntriesList, teamListItem
  } from "./homepage.js";
-import { addTaskBtn, defaultMyProjects } from "./tasks.js";
-import { myProjectsCategory, teamCategory, categoryArray } from 
+import { addTaskBtn, defaultMyProjectsTasks, defaultTeamTasks } from "./tasks.js";
+import { categoryArray } from 
 "./category.js";
 
 // LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT 
@@ -36,37 +36,45 @@ left.appendChild(navBlock);
     navBlock.appendChild(leftNavLinks[1]);
     navBlock.appendChild(leftNavLinks[2]);
 
-function addNavCategories(array) {
-    for (let i = 0; i < array.length; i++) {
+function addNavCategories(catArray) {
+    
+    for (let i = 0; i < catArray.length; i++) {
 
-        const categoryNav = document.createElement("div")
-        categoryNav.id = `${array[i].categoryTitle}`
-        categoryNav.textContent = `${array[i].categoryTitle}`
-        left.appendChild(categoryNav);
+        let categoryNavDiv = document.createElement("div")
+        categoryNavDiv.textContent = `${catArray[i].categoryTitle}`
+        left.appendChild(categoryNavDiv);
+        console.log(catArray[i].subCategories);
+
+        if (catArray[i].subCategories.length > 0) {
+            const subCategoryNavItem = document.createElement("a")
+            subCategoryNavItem.id = `${catArray[i].subCategories[i]}`
+            subCategoryNavItem.textContent = `${catArray[i].subCategories[i]}`
+            
+            for (let j = 0; j < subCategories.length; j++) {
+                categoryNavDiv.appendChild(subCategorynavItem);
+            };
+        };
+    }
+};
+
+function addNavSubCategories(subCatArray) {
+
+    for (let i = 0; i <= subCatArray.length; i++) {
+
+        const subCatListItem = document.createElement("a")
+        subCatListItem.id = `${subCatArray[i].subCategoryListItem}`
+        subCatListItem.href = `#${subCatArray[i].subCategory}}`
+        subCatListItem.textContent = `${subCatArray[i].subCategory}`
+        subCats.push(subCatListItem)
     }
 };
 
 addNavCategories(categoryArray);
 
-export const subCategories = [];
-
-// Default My Projects tasks.
-function addNavSubCategories(array) {
-    for (let i = 0; i < array.length; i++) {
-
-        const subCategoryListItem = document.createElement("a")
-        subCategoryListItem.id = `${array[i].subCategoryListItem}`
-        subCategoryListItem.href = `#${array[i].subCategory}}`
-        subCategoryListItem.textContent = `${array[i].subCategory}`
-        subCategories.push(subCategoryListItem)
-    }
-};
-
-addNavSubCategories(myProjectsCategory);
-addNavSubCategories(teamCategory);
-
+/*
 function appendNavLinks(array) {
-    for (let i = 0; i < array.length; i++) {
+
+    for (let i = 0; i <= array.length; i++) {
 
         if (array[i].category == `#${category1}`) {
             category1.appendChild(array[i])
@@ -75,9 +83,7 @@ function appendNavLinks(array) {
         }
     }
 };
-
-appendNavLinks(myProjectsCategory);
-appendNavLinks(teamCategory);
+*/
 
 // RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT
 

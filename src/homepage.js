@@ -1,7 +1,7 @@
 import "./styles.css";
 import { leftNavLinks, defaultUser } from "./index.js";
 import { addTaskBtn } from "./tasks.js";
-import { categoryArray, myProjectsCategory, teamCategory } from "./category.js";
+import { categoryArray, myProjectsCat, teamCat } from "./category.js";
 
 export const form = document.querySelector("#addTask");
 
