@@ -3,9 +3,8 @@ import { form, left, navBlock, userBlock, right,
     headlineToday, projectsRightHeader, projectEntriesList, projectListItem, 
     teamRightHeader, teamEntriesList, teamListItem
  } from "./homepage.js";
-import { addTaskBtn, defaultMyProjectsTasks, defaultTeamTasks } from "./tasks.js";
-import { categoryArray } from 
-"./category.js";
+import { addTaskBtn, defaultTasks } from "./tasks.js";
+import { catOrganizer, categories, subCategories } from "./category.js";
 
 // LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT 
 
@@ -36,54 +35,35 @@ left.appendChild(navBlock);
     navBlock.appendChild(leftNavLinks[1]);
     navBlock.appendChild(leftNavLinks[2]);
 
-function addNavCategories(catArray) {
+catOrganizer(defaultTasks)
+
+const catArray = Array.from(categories)
+const subCatArray = Array.from(subCategories)
+
+function navCatAppend(cArray, scArray) {
+    for (let i = 0; i < cArray.length; i++) {
+        const cat = document.createElement("div");
+        cat.textContent = catArray[i];
+        cat.id = catArray[i];
+        left.appendChild(cat);
     
-    for (let i = 0; i < catArray.length; i++) {
-
-        let categoryNavDiv = document.createElement("div")
-        categoryNavDiv.textContent = `${catArray[i].categoryTitle}`
-        left.appendChild(categoryNavDiv);
-        console.log(catArray[i].subCategories);
-
-        if (catArray[i].subCategories.length > 0) {
-            const subCategoryNavItem = document.createElement("a")
-            subCategoryNavItem.id = `${catArray[i].subCategories[i]}`
-            subCategoryNavItem.textContent = `${catArray[i].subCategories[i]}`
-            
-            for (let j = 0; j < subCategories.length; j++) {
-                categoryNavDiv.appendChild(subCategorynavItem);
-            };
-        };
-    }
-};
-
-function addNavSubCategories(subCatArray) {
-
-    for (let i = 0; i <= subCatArray.length; i++) {
-
-        const subCatListItem = document.createElement("a")
-        subCatListItem.id = `${subCatArray[i].subCategoryListItem}`
-        subCatListItem.href = `#${subCatArray[i].subCategory}}`
-        subCatListItem.textContent = `${subCatArray[i].subCategory}`
-        subCats.push(subCatListItem)
-    }
-};
-
-addNavCategories(categoryArray);
-
-/*
-function appendNavLinks(array) {
-
-    for (let i = 0; i <= array.length; i++) {
-
-        if (array[i].category == `#${category1}`) {
-            category1.appendChild(array[i])
-        } else if (array[i].category == `#${category2}`) {
-            category2.appendChild(array[i])
+        for (let j = 0; j < scArray.length; j++) {
+            const subCat = document.createElement("a");
+            subCat.textContent = subCatArray[j];
+            subCat.id = subCatArray[j];
+            cat.appendChild(subCat);
         }
     }
 };
-*/
+
+
+
+
+
+navCatAppend(catArray, subCatArray);
+
+
+
 
 // RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT
 

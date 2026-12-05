@@ -1,7 +1,7 @@
 import "./styles.css";
 import { leftNavLinks, defaultUser } from "./index.js";
 import { addTaskBtn } from "./tasks.js";
-import { categoryArray, myProjectsCat, teamCat } from "./category.js";
+import {  } from "./category.js";
 
 export const form = document.querySelector("#addTask");
 
@@ -20,6 +20,17 @@ export const userBlock = document.createElement("div");
 // Left-hand navigation elements.
 export const navBlock = document.createElement("div");
     navBlock.id = "navBlock";
+
+function navBlockAdder(array) {
+    for(i = 0; i < array.length; i++) {
+        if (document.body.contains(cat[i] === false)) {
+            const cat0 = document.createElement("div")
+            cat0.id = array[i].category
+            left.appendChild(cat0);
+
+        }
+    }
+}
 
 main.appendChild(left);
 main.appendChild(right);
@@ -83,7 +94,6 @@ export const teamListItem = document.createElement("li");
             teamListItem.appendChild(teamListTime);
                 teamListTime.textContent = "2:00 PM";
 
-main.appendChild(right);
 
 
 

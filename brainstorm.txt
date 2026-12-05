@@ -1,4 +1,4 @@
-I'm doing things a bit differently this time around.
+odeI'm doing things a bit differently this time around.
 
 This document is just for my personal notes and pseudo-code.
 
@@ -176,3 +176,8 @@ What I've done so far:
     Simplified categories and subcategories into the same constructor, working on a loop within 
     the addNavCategories function in index.js to automatically add subcategory links to left-hand 
     navigation appended to each given category.
+
+    Added function that takes unique categories from all tasks and stores them in an array, added
+     a function that takes that array and automatically appends categories to left-hand navigation
+     that should function even with user-added custom todos, deleted lots of commented-out code
+     from category.js and index.js. 

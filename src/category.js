@@ -1,25 +1,11 @@
-import { addTaskBtn, defaultMyProjectsTasks, defaultTeamTasks } from "./tasks.js";
+import { addTaskBtn, defaultTasks } from "./tasks.js";
 
-export const categoryArray = [];
+export const categories = new Set();
+export const subCategories = new Set();
 
-// Creates new task categories for todo lists.
-class taskCategory {
-    constructor(category, position, subCategories) {
-        this.categoryTitle = category,
-        this.position = position,
-        this.subCategories = subCategories
-    }
+export function catOrganizer(array) {
+    for (let i = 0; i < array.length; i++) {
+        categories.add({"categories": `${array[i].category}`} )
+        subCategories.add(array[i].subCategory)
+    } 
 };
-
-// Default My Project task category.
-export const myProjectsCat = new taskCategory("My Projects", "1", []);
-export const teamCat = new taskCategory("Team", "2", []) ;
-
-function pushSubCats(array) {
-    for (i = 0; i < array.length; i++) {
-        array[i].subCategory
-    }
-}
-
-categoryArray.push(myProjectsCat);
-categoryArray.push(teamCat);
