@@ -25,7 +25,7 @@ class toDo {
     }
 };
 
-export const defaultTasks = [];
+export const defaultTasks = {};
 
 // Default My Project todo items.
 const dProjectTask1 = new toDo("Do 30 mins of yoga", "7:30 AM", "high", 
@@ -35,15 +35,14 @@ const dProjectTask2 = new toDo("Dentist appointment", "10:00 AM", "high",
 const dProjectTask3 = new toDo("Buy bread", "", "low", "", false,
      "My Projects", "Groceries");
 
-defaultTasks.push(dProjectTask1);
-defaultTasks.push(dProjectTask2);
-defaultTasks.push(dProjectTask3);
+Array.prototype.push.call(defaultTasks, dProjectTask1, dProjectTask2, dProjectTask3);
+console.log(defaultTasks)
 
 // Default Team todo items.
 const dTeamTask = new toDo("Plan user resarch sessions", "2:00 PM", "high", 
     "", false, "Team", "Website Update");
 
-defaultTasks.push(dTeamTask);
+Array.prototype.push.call(defaultTasks, dTeamTask);
 
 
 

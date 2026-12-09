@@ -37,25 +37,26 @@ left.appendChild(navBlock);
 
 catOrganizer(defaultTasks)
 
-const catArray = Array.from(categories)
-const subCatArray = Array.from(subCategories)
+const catsObject = Object.fromEntries(categories)
+const subCatsObject = Object.fromEntries(subCategories)
 
-
-function navCatAppend(cArray, scArray) {
-    for (let i = 0; i < cArray.length; i++) {
+function navCatAppend(cObjects, scObjects) {
+    for (let i = 0; i < cObjects.length; i++) {
         const cat = document.createElement("div");
-        cat.textContent = catArray[i];
-        cat.id = `${catArray[i].replace(/\s/g, '')}`;
+        cat.textContent = cObjects.category;
+        cat.id = `${cObjects.category.replace(/\s/g, '')}`;
         left.appendChild(cat);
     
-        for (let j = 0; j < scArray.length; j++) {
+        for (let j = 0; j < scObjects.length; j++) {
             const subCat = document.createElement("a");
-            subCat.textContent = subCatArray[j];
-            subCat.id = subCatArray[j];
-            cat.appendChild(subCat);
+            subCat.textContent = scObjects[j];
+            subCat.id = `${scObjects[j].replace(/\s/g, '')}`;
+                if (scObjects[j].category == cat) {
+                    cat.appendChild(subCat);
+                }
         }
     }
-};
+}
 
 navCatAppend(catArray, subCatArray);
 

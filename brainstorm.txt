@@ -184,3 +184,6 @@ What I've done so far:
 
     Edited navCatAppend function to remove spaces when adding ids to category items so they can be 
     targeted in CSS.
+
+    Removed arial fonts for left-hand category navigation links, changed categories and 
+    subcategories from arrays into class objects.
