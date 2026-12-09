@@ -180,4 +180,7 @@ What I've done so far:
     Added function that takes unique categories from all tasks and stores them in an array, added
      a function that takes that array and automatically appends categories to left-hand navigation
      that should function even with user-added custom todos, deleted lots of commented-out code
-     from category.js and index.js. 
+     from category.js and index.js.
+
+    Edited navCatAppend function to remove spaces when adding ids to category items so they can be 
+    targeted in CSS.

@@ -40,11 +40,12 @@ catOrganizer(defaultTasks)
 const catArray = Array.from(categories)
 const subCatArray = Array.from(subCategories)
 
+
 function navCatAppend(cArray, scArray) {
     for (let i = 0; i < cArray.length; i++) {
         const cat = document.createElement("div");
         cat.textContent = catArray[i];
-        cat.id = catArray[i];
+        cat.id = `${catArray[i].replace(/\s/g, '')}`;
         left.appendChild(cat);
     
         for (let j = 0; j < scArray.length; j++) {
@@ -55,10 +56,6 @@ function navCatAppend(cArray, scArray) {
         }
     }
 };
-
-
-
-
 
 navCatAppend(catArray, subCatArray);
 
